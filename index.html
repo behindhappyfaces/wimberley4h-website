@@ -481,6 +481,8 @@
     }
     .dates-list li.past-date { display: none; opacity: .6; }
     .dates-list.show-past li.past-date { display: flex; }
+    .dates-list li.later-date { display: none; }
+    .dates-list.show-later li.later-date { display: flex; }
     .dates-toggle {
       display: block;
       width: 100%;
@@ -504,7 +506,7 @@
     .view-switch button.active { background: var(--green-dark); color: var(--white); }
     .cal { display: none; }
     .dates-wrap.month .cal { display: block; }
-    .dates-wrap.month #dates-list, .dates-wrap.month #dates-toggle { display: none !important; }
+    .dates-wrap.month #dates-list, .dates-wrap.month #dates-toggle, .dates-wrap.month #dates-later-toggle { display: none !important; }
     .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .cal-head h4 { margin: 0; font-size: 1.1rem; color: var(--green-dark); }
     .cal-head button { border: 1px solid var(--border); background: var(--white); border-radius: 8px; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; color: var(--green-dark); }
@@ -1650,6 +1652,7 @@
           <li data-month="2027-05"><span class="date-label">May 4, 11 & 18</span>  <span>🐎 <a href="https://www.facebook.com/TexasHillCountryBRA/" target="_blank" rel="noopener">THCBRA Barrel Race Exhibition</a>, Tuesdays 5:30–8:30 PM, DSRP Main Arena — <em style="color:var(--muted)">Not a 4-H event</em> · <strong>Open to the public</strong> · No cost listed</span></li>
           <li data-month="2027-05"><span class="date-label">May 5, 12 & 19</span>  <span>🐴 DSRP Ranch Park Ride Night, Wednesdays 5–8:30 PM, Main Indoor Arena (open riding) — <em style="color:var(--muted)">Not a 4-H event</em> · Open to any rider: <strong>$20/rider</strong> <a href="https://www.drippingspringsranchpark.com/269/Memberships" target="_blank" rel="noopener">day pass</a> or included with a DSRP annual membership (Youth $100 · Adult $200 · Family $500/yr). Signed waiver + current negative Coggins required.</span></li>
         </ul>
+        <button class="dates-toggle" id="dates-later-toggle" style="margin-top:10px" onclick="toggleLaterDates()"></button>
         </div><!-- /dates-wrap -->
         <p style="margin-top:12px; font-size:.85rem; color:var(--muted)">
           <a href="https://hays.agrilife.org/4-h-youth/newsletters/" target="_blank">Hays County 4-H Newsletter</a> ·
@@ -2447,6 +2450,33 @@
     updateDatesToggle();
   }
   setupPastDates();
+
+  // ── Upcoming Dates — only this month + next month show; later months expand on click ──
+  function setupLaterDates() {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const nextMonth = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`;
+    let count = 0;
+    document.querySelectorAll('#dates-list li[data-month]').forEach(li => {
+      if (li.dataset.month > nextMonth) { li.classList.add('later-date'); count++; }
+    });
+    const btn = document.getElementById('dates-later-toggle');
+    btn.dataset.count = count;
+    btn.style.display = count ? '' : 'none';
+    updateLaterToggle();
+  }
+  function updateLaterToggle() {
+    const btn = document.getElementById('dates-later-toggle');
+    const open = document.getElementById('dates-list').classList.contains('show-later');
+    btn.textContent = open ? '▴ Show fewer upcoming dates' : `▾ Click here to see ${btn.dataset.count} more upcoming dates`;
+  }
+  function toggleLaterDates() {
+    const list = document.getElementById('dates-list');
+    list.classList.toggle('show-later');
+    updateLaterToggle();
+    if (!list.classList.contains('show-later')) document.getElementById('dates-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  setupLaterDates();
 
   // Clover Kids — Big 5 area tabs
   function ckTab(key) {
