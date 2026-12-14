@@ -161,6 +161,41 @@
     .announce-scholarship strong { font-weight: 900; text-transform: uppercase; letter-spacing: .5px; }
     .announce-enroll { background: linear-gradient(135deg, var(--accent), var(--barn)); font-weight: 700; border-top: 1px solid rgba(255,255,255,.25); }
 
+    /* ── HCLE soda drive card ("Fill the Cooler") ── */
+    .soda-drive { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
+      background: linear-gradient(135deg, #0f5e8c 0%, #1a87b8 55%, #5cc3e6 100%); color: #fff; border-radius: 14px;
+      padding: 20px 24px; box-shadow: var(--shadow); text-decoration: none; border: 3px solid #fff; outline: 2px solid #0f5e8c; }
+    .soda-drive:hover .soda-go { transform: translateX(4px); background: #fff; color: #0f5e8c; }
+    .soda-cans { display: flex; align-items: flex-end; gap: 6px; position: relative; z-index: 1; }
+    .soda-can { width: 26px; height: 46px; border-radius: 6px 6px 5px 5px; position: relative; box-shadow: inset -5px 0 0 rgba(0,0,0,.18), inset 4px 0 0 rgba(255,255,255,.25); transform-origin: bottom center; animation: canBob 2.6s ease-in-out infinite; }
+    .soda-can::before { content: ''; position: absolute; top: -4px; left: 3px; right: 3px; height: 5px; border-radius: 3px 3px 0 0; background: #cfd6dc; }
+    .soda-can::after { content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 9px; background: rgba(255,255,255,.85); }
+    .soda-can:nth-child(1) { background: #c8102e; }
+    .soda-can:nth-child(2) { background: #2b2b2b; animation-delay: .3s; height: 50px; }
+    .soda-can:nth-child(3) { background: #b7bcc2; animation-delay: .6s; }
+    .soda-can:nth-child(4) { background: #6d1a2a; animation-delay: .9s; height: 52px; }
+    .soda-can:nth-child(5) { background: #138a36; animation-delay: 1.2s; }
+    @keyframes canBob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }
+    .soda-fizz { position: absolute; inset: 0; pointer-events: none; }
+    .soda-fizz span { position: absolute; bottom: -12px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); animation: fizzUp 4.5s linear infinite; }
+    .soda-fizz span:nth-child(1) { left: 6%;  animation-delay: 0s; }
+    .soda-fizz span:nth-child(2) { left: 14%; animation-delay: 1.4s; width: 5px; height: 5px; }
+    .soda-fizz span:nth-child(3) { left: 38%; animation-delay: 2.6s; }
+    .soda-fizz span:nth-child(4) { left: 61%; animation-delay: .8s; width: 6px; height: 6px; }
+    .soda-fizz span:nth-child(5) { left: 79%; animation-delay: 3.3s; }
+    .soda-fizz span:nth-child(6) { left: 92%; animation-delay: 2s; width: 5px; height: 5px; }
+    @keyframes fizzUp { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-140px); opacity: 0; } }
+    .soda-text { position: relative; z-index: 1; }
+    .soda-kicker { font-family: var(--font-mono); font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: .9; }
+    .soda-text h3 { font-family: var(--font-display); font-size: 1.55rem; margin: 2px 0 4px; color: #fff; }
+    .soda-text p { font-size: .92rem; line-height: 1.45; margin: 0; }
+    .soda-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .soda-chips span { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-weight: 700; }
+    .soda-chips .due { background: #fff; color: var(--barn); border-color: #fff; }
+    .soda-go { position: relative; z-index: 1; white-space: nowrap; font-weight: 800; font-size: .9rem; padding: 10px 16px; border-radius: 999px; border: 2px solid #fff; color: #fff; transition: transform .2s, background .2s, color .2s; }
+    @media (max-width: 700px) { .soda-drive { grid-template-columns: 1fr; text-align: center; } .soda-cans, .soda-chips { justify-content: center; } .soda-go { justify-self: center; } }
+    @media (prefers-reduced-motion: reduce) { .soda-can, .soda-fizz span { animation: none; } .soda-fizz { display: none; } }
+
     /* ── PAGE WRAPPER ── */
     .page { display: none; }
     .page.active { display: block; }
@@ -1538,6 +1573,24 @@
     </a>
   </section>
 
+  <!-- HCLE concession soda drive — auto-hides after the Jan. 16, 2027 drop-off -->
+  <section style="padding-top:14px; padding-bottom:0" id="soda-drive-wrap">
+    <a class="soda-drive" href="https://www.signupgenius.com/go/20F0C4FADAC28AAF5C70-68265574-hcle#/" target="_blank" rel="noopener">
+      <div class="soda-fizz" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="soda-cans" aria-hidden="true"><span class="soda-can"></span><span class="soda-can"></span><span class="soda-can"></span><span class="soda-can"></span><span class="soda-can"></span></div>
+      <div class="soda-text">
+        <div class="soda-kicker">HCLE Concession Stand · Hays County 4-H</div>
+        <h3>🥤 Help Us Fill the Cooler!</h3>
+        <p>Pick a flavor and bring a <strong>12–36 pack of name-brand soda</strong> to your club managers at the next meeting or to Dripping Springs Ranch Park. No Gatorade or water needed.</p>
+        <div class="soda-chips"><span>Coke</span><span>Dr Pepper</span><span>Sprite</span><span>&amp; more</span><span class="due">Due Sat. Jan. 16 · 5 PM</span></div>
+      </div>
+      <span class="soda-go">Claim your soda →</span>
+    </a>
+  </section>
+  <script>
+    if (new Date() >= new Date(2027, 0, 17)) document.getElementById('soda-drive-wrap').style.display = 'none';
+  </script>
+
   <section>
     <div class="home-grid">
 
@@ -1647,6 +1700,7 @@
           <li data-month="2027-01"><span class="date-label">Jan. 5, 12 & 19</span>  <span>🐎 <a href="https://www.facebook.com/TexasHillCountryBRA/" target="_blank" rel="noopener">THCBRA Barrel Race Exhibition</a>, Tuesdays 5:30–8 PM, DSRP Main Arena — <em style="color:var(--muted)">Not a 4-H event</em> · <strong>Open to the public</strong> · No cost listed</span></li>
           <li data-month="2027-01"><span class="date-label">Jan. 6, 13, 20 & 27</span>  <span>🐴 DSRP Ranch Park Ride Night, Wednesdays 5–8:30 PM, Main Indoor Arena (open riding) — <em style="color:var(--muted)">Not a 4-H event</em> · Open to any rider: <strong>$20/rider</strong> <a href="https://www.drippingspringsranchpark.com/269/Memberships" target="_blank" rel="noopener">day pass</a> or included with a DSRP annual membership (Youth $100 · Adult $200 · Family $500/yr). Signed waiver + current negative Coggins required.</span></li>
           <li data-month="2027-01"><span class="date-label">Jan. 9</span>  <span>🏆 <strong><a href="https://www.drippingspringsranchpark.com/Calendar.aspx?EID=727" target="_blank" rel="noopener">4-H Point Show #1</a></strong>, 8 AM–8 PM, DSRP Main Arena</span></li>
+          <li data-month="2027-01"><span class="date-label">Jan. 16</span>  <span class="date-late">DEADLINE</span> <span>🥤 HCLE Concession Soda Donations due by 5 PM — 12–36 pack of name-brand soda to club managers or DSRP. <a href="https://www.signupgenius.com/go/20F0C4FADAC28AAF5C70-68265574-hcle#/" target="_blank" rel="noopener">Sign up on SignUpGenius ↗</a></span></li>
           <li data-month="2027-02"><span class="date-label">Feb. 1</span>  <span>🐴 <a href="https://www.drippingspringsranchpark.com/Calendar.aspx?EID=702" target="_blank" rel="noopener">4-H Ride Night</a>, 6:30–8 PM, DSRP — you pick! What do you need to work on after January shows?</span></li>
           <li data-month="2027-02"><span class="date-label">Feb. 3, 10, 17 & 24</span>  <span>🐴 DSRP Ranch Park Ride Night, Wednesdays 5–8:30 PM, Main Indoor Arena (open riding) — <em style="color:var(--muted)">Not a 4-H event</em> · Open to any rider: <strong>$20/rider</strong> <a href="https://www.drippingspringsranchpark.com/269/Memberships" target="_blank" rel="noopener">day pass</a> or included with a DSRP annual membership (Youth $100 · Adult $200 · Family $500/yr). Signed waiver + current negative Coggins required.</span></li>
           <li data-month="2027-02"><span class="date-label">Feb. 8</span>  <span>🐴 <a href="https://www.drippingspringsranchpark.com/Calendar.aspx?EID=703" target="_blank" rel="noopener">4-H Ride Night</a>, 6:30–8 PM, DSRP — Jumping with Sage</span></li>
