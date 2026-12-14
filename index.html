@@ -157,6 +157,8 @@
     }
     .announce-banner a { color: var(--white); text-decoration: underline; font-weight: 800; }
     .announce-banner a:hover { text-decoration: none; }
+    .announce-scholarship { background: var(--accent); color: var(--green-dark); font-weight: 700; border-top: 1px solid rgba(255,255,255,.35); }
+    .announce-scholarship strong { font-weight: 900; text-transform: uppercase; letter-spacing: .5px; }
     .announce-enroll { background: linear-gradient(135deg, var(--accent), var(--barn)); font-weight: 700; border-top: 1px solid rgba(255,255,255,.25); }
 
     /* ── PAGE WRAPPER ── */
@@ -1415,6 +1417,13 @@
   DO NOT FORGET! Texas 4-H has a brand-new enrollment site — create your family's new account and enroll for 2026–2027.
   <a href="https://tx4h.tamu.edu/welcome" target="_blank">Click Here</a>
 </div>
+<div class="announce-banner announce-scholarship" id="scholarship-banner">
+  🎓 <strong>Graduating Seniors:</strong> 4-H Scholarship applications will be due mid-April 2027. More information <strong>coming soon!</strong>
+</div>
+<script>
+  // Auto-hide the scholarship banner once April is over
+  if (new Date() >= new Date(2027, 4, 1)) document.getElementById('scholarship-banner').style.display = 'none';
+</script>
 
 <!-- ═══ HEADER ═══ -->
 <header>
